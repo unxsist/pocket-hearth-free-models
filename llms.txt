@@ -1,0 +1,8 @@
+# Pocket Hearth free models
+
+> 98 CC0 low-poly and voxel 3D models for games as single GLB files with direct links: farm, café, dungeon, cyberpunk city and space. Rigged characters, exact sizes and animation names in one catalogue. No key, no login.
+
+- [Guide for coding agents](https://raw.githubusercontent.com/unxsist/pocket-hearth-free-models/main/AGENTS.md): direct links, axes, scale, grid sizes and animation rules
+- [Catalogue](https://raw.githubusercontent.com/unxsist/pocket-hearth-free-models/main/catalog.json): every model on one line, with size, bounds, clips, collision boxes and url
+- [Overview with pictures](https://github.com/unxsist/pocket-hearth-free-models)
+- [Example scenes](https://github.com/unxsist/pocket-hearth-free-models/tree/main/examples): finished scenes as lists of placed models

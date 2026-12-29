@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Pocket Hearth free models: three.js starter</title>
+<!-- A complete small three.js scene to copy from: it builds an example scene and lets you walk through it.
+     Start it from this folder:   python3 -m http.server 8000     then open http://localhost:8000/index.html
+     It shows: loading each file once, instancing, cloning rigged characters, props, clip speed, collisions from catalog.json and a follow camera.
+     Free to use and change in your own game. three.js comes from a CDN here; for a real project: npm install three -->
+<style>body{margin:0;overflow:hidden;background:#cfe3ee;font:16px system-ui,sans-serif}canvas{display:block}#bar{position:fixed;left:12px;top:12px;background:#fffaf0;color:#38291d;padding:10px 14px;border-radius:10px;max-width:min(420px,calc(100vw - 52px))}select{font:inherit}</style>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.188.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.188.0/examples/jsm/"}}</script></head>
+<body><div id="bar"><span id="text">Loading...</span> <select id="scenes" aria-label="Scene"></select></div>
+<script type="module">
+import * as THREE from 'three';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { clone } from 'three/addons/utils/SkeletonUtils.js';
+
+const SCENES = [["cozy-farm", "farmer_woman"], ["cafe", "barista"], ["dungeon", "hero_knight"], ["cyberpunk", "hero_runner"], ["space", "astronaut"]];   // [example scene, the character you control]
+const GROUND = /^(tile|floor|road|plaza|slope|ground_(paving|grass|road|crossing|curb))|_tile_|^(base|int)_(floor|road)/;   // you walk on these: no collision, no shadow
+const text = document.getElementById('text'), menu = document.getElementById('scenes');
+menu.append(...SCENES.map(([s]) => new Option(s.replaceAll('_', ' '), s)));
+menu.value = new URLSearchParams(location.search).get('scene') ?? SCENES[0][0];
+menu.onchange = () => { location.search = '?scene=' + menu.value; };
+const [sceneName, heroName] = SCENES.find(([s]) => s === menu.value) ?? SCENES[0];
+
+const renderer = new THREE.WebGLRenderer({ antialias: true });
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+renderer.shadowMap.enabled = true;
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+document.body.append(renderer.domElement);
+const scene = new THREE.Scene(), camera = new THREE.PerspectiveCamera(40, 1, 0.1, 400), controls = new OrbitControls(camera, renderer.domElement);
+addEventListener('resize', resize);
+function resize() { renderer.setSize(innerWidth, innerHeight); camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix(); }
+resize();
+
+// ---- data: catalog.json has the sizes, clips and collision boxes, the example scene the placements
+const json = async file => { const r = await fetch(file); if (!r.ok) throw new Error(file + ': ' + r.status); return r.json(); };
+const loader = new GLTFLoader(), cache = new Map(), mixers = [], obstacles = [], keys = new Set();
+let files = 'Models/GLB/<model>.glb';
+const load = name => cache.get(name) ?? cache.set(name, loader.loadAsync(files.replace('<model>', name))).get(name);   // every file only once
+
+function matrixOf(row) {
+  const turn = row.quaternion ? new THREE.Quaternion(...row.quaternion) : new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0, 1, 0), (row.rot_y ?? 0) * Math.PI / 180);
+  return new THREE.Matrix4().compose(new THREE.Vector3(...row.pos), turn, new THREE.Vector3(...(row.scale ?? [1, 1, 1])));
+}
+
+// Things that don't move: one InstancedMesh per mesh, so 200 grass tiles are a single draw call
+async function placeMany(name, rows) {
+  const model = (await load(name)).scene;
+  model.updateMatrixWorld(true);
+  model.traverse(part => {
+    if (!part.isMesh) return;
+    const many = new THREE.InstancedMesh(part.geometry, part.material, rows.length);
+    rows.forEach((row, i) => many.setMatrixAt(i, matrixOf(row).multiply(part.matrixWorld)));
+    many.castShadow = !GROUND.test(name);
+    many.receiveShadow = true;
+    scene.add(many);
+  });
+}
+
+// Things that move: a clone with its own mixer. SkeletonUtils.clone is needed for rigged models
+async function placeOne(row, info) {
+  const gltf = await load(row.model), object = clone(gltf.scene), mixer = new THREE.AnimationMixer(object);
+  matrixOf(row).decompose(object.position, object.quaternion, object.scale);
+  object.traverse(o => { if (o.isMesh) { o.castShadow = o.receiveShadow = true; o.frustumCulled = !o.isSkinnedMesh; } });
+  scene.add(object);
+  mixers.push(mixer);
+  const actor = { object, info, action: null, clip: '',
+    play(clip, fade = 0.2) {
+      const found = THREE.AnimationClip.findByName(gltf.animations, clip);
+      if (!found || clip === actor.clip) return;
+      const next = mixer.clipAction(found).reset().play();
+      if (actor.action) { actor.action.fadeOut(fade); next.fadeIn(fade); }
+      actor.action = next; actor.clip = clip;
+      // tools, trays and cups are separate meshes: show them only with the clip they belong to
+      object.traverse(o => { const prop = o.name.match(/_Prop_(Hoe|Crate|Tray|Cup)$/)?.[1]; if (prop) o.visible = { Hoe: /^Work/, Crate: /^Carry/, Tray: /^Carry/, Cup: /^SitDrink/ }[prop].test(clip); });
+    } };
+  if (info.rigged) actor.play(row.clip ?? 'Idle', 0);
+  else for (const clip of gltf.animations) if (!/open|close|stab|destroy/i.test(clip.name)) mixer.clipAction(clip).play();   // flames, fans, wheels
+  mixer.update(Math.random());
+  return actor;
+}
+
+// Collision: push the character out of every box in the catalogue that is higher than a step
+function pushOut(position, radius = 0.28) {
+  const p = new THREE.Vector3();
+  for (const { inverse, matrix, half } of obstacles) {
+    p.copy(position).applyMatrix4(inverse);
+    const x = half.x + radius - Math.abs(p.x), z = half.z + radius - Math.abs(p.z);
+    if (x <= 0 || z <= 0 || half.y - p.y < 0.4 || -half.y - p.y > 1.7) continue;   // beside it, low enough to step on, or above the head
+    if (x < z) p.x += Math.sign(p.x || 1) * x; else p.z += Math.sign(p.z || 1) * z;
+    p.applyMatrix4(matrix); position.x = p.x; position.z = p.z;
+  }
+}
+
+async function build() {
+  const [catalog, example] = await Promise.all([json('catalog.json'), json(`examples/${sceneName}.json`)]);
+  const info = new Map(catalog.models.map(m => [m.name, m])), still = new Map(), moving = [];
+  files = example.files ?? files;
+  for (const row of example.models) {
+    const m = info.get(row.model);
+    if (m.animations) moving.push(row); else still.set(row.model, [...(still.get(row.model) ?? []), row]);
+    if (!m.rigged && !GROUND.test(row.model)) for (const box of m.colliders ?? []) {
+      const matrix = matrixOf(row).multiply(new THREE.Matrix4().compose(new THREE.Vector3(...box.center), new THREE.Quaternion(...(box.quaternion ?? [0, 0, 0, 1])), new THREE.Vector3(1, 1, 1)));
+      obstacles.push({ matrix, inverse: matrix.clone().invert(), half: new THREE.Vector3(...box.size).multiplyScalar(0.5) });
+    }
+  }
+  const heroRow = moving.find(r => r.model === heroName) ?? moving.find(r => info.get(r.model).rigged);
+  const actors = await Promise.all([...moving.map(r => placeOne(r, info.get(r.model))), ...[...still].map(([name, rows]) => placeMany(name, rows))]);
+  const hero = heroRow && actors[moving.indexOf(heroRow)];
+
+  // ---- light: one sun with shadows, a hemisphere light so shaded sides don't go black, and the lamps of the scene
+  const space = !hero && !example.ground, dark = !!example.lights?.length || space;
+  scene.background = new THREE.Color(dark ? '#16122a' : '#cfe3ee');
+  const sun = new THREE.DirectionalLight('#fff3e0', dark && !space ? 0.9 : 2.6);
+  sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048); sun.shadow.normalBias = 0.03;
+  Object.assign(sun.shadow.camera, { left: -18, right: 18, top: 18, bottom: -18, far: 80 });
+  scene.add(sun, sun.target, new THREE.HemisphereLight(dark ? '#9fb0ff' : '#ffffff', '#8a7a66', dark ? 1 : 1.5));
+  const start = new THREE.Vector3(...(heroRow?.pos ?? [0, 0, 0]));
+  for (const l of (example.lights ?? []).sort((a, b) => start.distanceTo(new THREE.Vector3(...a.pos)) - start.distanceTo(new THREE.Vector3(...b.pos))).slice(0, 12)) {
+    const lamp = new THREE.PointLight(l.color, 14, 9); lamp.position.set(...l.pos); scene.add(lamp);
+  }
+  // ---- walk: move in code, turn towards the direction (the front is +Z), play the clip at the speed that fits
+  const eye = new THREE.Vector3(0, 6.5, 8.5);
+  controls.target.copy(start).add(new THREE.Vector3(0, 1, 0)); camera.position.copy(controls.target).add(eye);
+  if (hero) { controls.maxPolarAngle = 1.45; controls.enablePan = false; }
+  else {   // nobody to follow (a fleet, a building kit): show everything
+    const box = new THREE.Box3(), at = new THREE.Vector3();
+    for (const row of example.models) if (!/^(planet|sun|star|moon)/.test(row.model)) box.expandByPoint(at.set(...row.pos)).expandByPoint(at.addScalar(info.get(row.model).size[1]));
+    const ball = box.getBoundingSphere(new THREE.Sphere());
+    controls.target.copy(ball.center); camera.far = ball.radius * 8; camera.updateProjectionMatrix();
+    camera.position.copy(ball.center).add(eye.set(0.5, 0.45, 1).setLength(ball.radius * 2));
+  }
+  if (example.ground) {
+    const ground = new THREE.Mesh(new THREE.PlaneGeometry(300, 300), new THREE.MeshStandardMaterial({ color: example.ground.color, roughness: 1 }));
+    ground.rotation.x = -Math.PI / 2; ground.position.y = example.ground.y; ground.receiveShadow = true; scene.add(ground);
+  }
+  addEventListener('keydown', e => { if (e.target !== menu) keys.add(e.code); });
+  addEventListener('keyup', e => keys.delete(e.code));
+  addEventListener('blur', () => keys.clear());
+  let last = performance.now();
+  const clipInfo = name => hero?.info.animations.find(a => a.name === name), step = new THREE.Vector3(), before = new THREE.Vector3(), down = (...codes) => codes.some(c => keys.has(c)) ? 1 : 0;
+  text.textContent = hero ? 'WASD or arrow keys to walk, Shift to run, drag to look around.' : 'Drag to look around.';
+  renderer.setAnimationLoop(now => {
+    const dt = Math.min(Math.max(0, now - last) / 1000, 0.05);
+    last = now;
+    if (hero) {
+      const forward = camera.getWorldDirection(new THREE.Vector3()).setY(0).normalize(), right = new THREE.Vector3(-forward.z, 0, forward.x);
+      step.set(0, 0, 0).addScaledVector(forward, down('KeyW', 'ArrowUp') - down('KeyS', 'ArrowDown')).addScaledVector(right, down('KeyD', 'ArrowRight') - down('KeyA', 'ArrowLeft'));
+      if (step.lengthSq() > 0) {
+        const run = down('ShiftLeft', 'ShiftRight') && clipInfo('Run'), clip = run ? 'Run' : 'Walk', fits = clipInfo(clip)?.speed_mps ?? 1.4, speed = Math.min(run ? 3.6 : 1.4, fits * 2);
+        step.normalize(); before.copy(hero.object.position);
+        hero.object.position.addScaledVector(step, speed * dt); pushOut(hero.object.position);
+        const turn = Math.atan2(step.x, step.z) - hero.object.rotation.y;
+        hero.object.rotation.set(0, hero.object.rotation.y + Math.atan2(Math.sin(turn), Math.cos(turn)) * Math.min(1, dt * 12), 0);
+        hero.play(clip);
+        hero.action.timeScale = speed / fits;
+        before.subVectors(hero.object.position, before); controls.target.add(before); camera.position.add(before);
+      } else { hero.play('Idle'); }
+    }
+    sun.target.position.copy(controls.target); sun.position.copy(controls.target).add(new THREE.Vector3(9, 18, 11));
+    mixers.forEach(m => m.update(dt));
+    controls.update();
+    renderer.render(scene, camera);
+    window.kit = { hero, drawCalls: renderer.info.render.calls, triangles: renderer.info.render.triangles, models: example.models.length };
+  });
+}
+build().catch(e => { console.error(e); text.textContent = location.protocol === 'file:' ? 'Start a small web server in this folder first: python3 -m http.server 8000' : 'Something is missing: ' + e.message; });
+</script></body></html>
