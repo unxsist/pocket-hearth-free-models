@@ -9,6 +9,7 @@ and a desert planet: every world comes with matching pieces, characters and an e
 - **One GLB per model** with its textures inside, most of them under 200 kB.
 - **13 rigged characters and creatures** with named animations, plus doors, lids and wheels that move.
 - **One scale:** 1 unit = 1 metre, Y up, fronts face +Z, origin on the ground.
+- **Look first:** turn every model around in 3D and play its animations on [pockethearth.dev](https://pockethearth.dev/free-3d-models/).
 - **Made for AI coding agents too:** [`AGENTS.md`](AGENTS.md) explains the rules, [`catalog.json`](catalog.json) has the size, animations, collision boxes and direct link of every model.
 
 ## Use one right now
