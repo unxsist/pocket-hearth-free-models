@@ -80,7 +80,7 @@ Example scene: [`examples/cafe.json`](examples/cafe.json). The full pack is the 
 | <img src="previews/latte_rosetta.png" width="72" alt="latte rosetta"> | [`latte_rosetta`](models/cafe/latte_rosetta.glb) | 0.16 × 0.07 × 0.15 | 1,254 | - |
 | <img src="previews/boba_milk_tea.png" width="72" alt="boba milk tea"> | [`boba_milk_tea`](models/cafe/boba_milk_tea.glb) | 0.10 × 0.22 × 0.10 | 2,266 | - |
 | <img src="previews/table_round.png" width="72" alt="table round"> | [`table_round`](models/cafe/table_round.glb) | 0.82 × 0.76 × 0.82 | 988 | - |
-| <img src="previews/chair_cafe.png" width="72" alt="chair cafe"> | [`chair_cafe`](models/cafe/chair_cafe.glb) | 0.45 × 0.92 × 0.50 | 1,746 | - |
+| <img src="previews/chair_cafe.png" width="72" alt="chair cafe"> | [`chair_cafe`](models/cafe/chair_cafe.glb) | 0.51 × 0.92 × 0.52 | 1,746 | - |
 | <img src="previews/lamp_pendant.png" width="72" alt="lamp pendant"> | [`lamp_pendant`](models/cafe/lamp_pendant.glb) | 0.40 × 0.90 × 0.40 | 710 | - |
 | <img src="previews/plant_monstera.png" width="72" alt="plant monstera"> | [`plant_monstera`](models/cafe/plant_monstera.glb) | 0.99 × 0.85 × 0.92 | 1,640 | - |
 | <img src="previews/barista.png" width="72" alt="barista"> | [`barista`](models/cafe/barista.glb) | 1.25 × 1.74 × 0.54 | 4,632 | Idle, Walk, Run, CarryTray, CarryIdle, Serve, WorkCounter, Sit, SitDrink, SitEat, Wave, Cheer, Impatient |
