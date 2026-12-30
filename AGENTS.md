@@ -1,6 +1,6 @@
 # Pocket Hearth free models: guide for AI coding agents
 
-98 CC0 models as GLB, textures inside. No key, no login. Free for any use, also in public repositories.
+118 CC0 models as GLB, textures inside. No key, no login. Free for any use, also in public repositories.
 
 ## Get a model
 - Direct link: `https://raw.githubusercontent.com/unxsist/pocket-hearth-free-models/main/models/<world>/<name>.glb`
@@ -11,7 +11,7 @@ For a finished game, copy the files you use into the project instead of loading 
 
 ## Find a model
 `https://raw.githubusercontent.com/unxsist/pocket-hearth-free-models/main/catalog.json` has one model per line: `name`, `world`, `style`, `category`, `size` [x, y, z] in metres, `min` / `max` (bounds around the origin), `triangles`, `rigged`,
-`animations` (exact clip names and seconds), `parts` (nodes that move or can be hidden), `props` (things a character holds), `colliders` (boxes), sometimes `light` (offset, colour and
+`animations` (exact clip names and seconds), `parts` (nodes that move or can be hidden), `props` (things a character holds), `colliders` (boxes, left out when a model has none), sometimes `light` (offset, colour and
 range for a point light), `url`.
 
 ```sh
@@ -24,6 +24,7 @@ All names, per world:
 - **dungeon** (low-poly storybook, 20): potion_health, chest_common, coin_pile_small, sword_steel, skull, banner_red, barrel, crate, pot_round, floor_flagstone, floor_mossy, wall, wall_doorway, wall_corner, torch_wall, candles, mushroom_glow_blue, door_wood, slime_green, hero_knight
 - **cyberpunk** (voxel, 20): road_straight, side_kerb, wall_brick_window, wall_brick_balcony, ground_shop, ground_shutter, neon_cat, blade_ramen, vending_zipzap, street_lamp, lantern_post, crate_stack, barrel_toxic, car_taxi, hoverbike, drone_camera, bld_noodle_stall, hero_runner, civ_punk, jackal_slasher
 - **space** (voxel, 21): base_airlock, base_dome, base_landing_pad, base_turret_gun, base_light, cargo_crate, ally_interceptor, desert_tile_a, desert_tile_b, desert_crater, desert_rock_medium, desert_mesa, crystal_blue_large, cactus_tall, rover_explorer, hover_bike, marine, astronaut, repair_bot, creature_hopper, mech_scout
+- **factory** (low-poly storybook, 20): belt_brass_straight, belt_brass_curve_left, belt_brass_curve_right, wall_brick, wall_brick_window, wall_brick_corner, floor_checker, sign_berry, clock_wall, tree_round, plant_pot, jam_berry, berries_strawberry, crate_jam, jam_cooker, supply_box, delivery_hatch, gear_large, engineer, robot_picker
 
 Don't mix the low-poly and the voxel worlds in one scene: they are two different styles. Farm, café and dungeon match each other. Never invent a file name.
 
@@ -63,3 +64,4 @@ Each world is a selection from a larger pack in the same style, with the same na
 | Fantasy dungeon | 20 | [Gloomhollow: Storybook Dungeon Kit](https://pocket-heart.itch.io/gloomhollow) | 309 | a modular storybook dungeon with heroes, monsters, traps, loot and a playable dungeon crawler |
 | Cyberpunk city | 20 | [Nightwire: Voxel Cyberpunk City](https://pocket-heart.itch.io/nightwire) | 377 | a neon voxel city with buildings, vehicles, characters and a playable arcade game |
 | Space and sci-fi | 21 | [Voxel Space Armada](https://pocket-heart.itch.io/voxel-space-armada) | 371 | voxel spaceships, aliens, stations, planets and mechs, with a playable arcade shooter |
+| Factory and automation | 20 | [Cogberry: Cozy Factory Automation Kit](https://pocket-heart.itch.io/cogberry) | 490 | a cozy factory with belts, pipes, machines, trains, workers and a playable automation game |

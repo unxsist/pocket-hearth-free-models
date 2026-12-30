@@ -13,8 +13,9 @@ import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { clone } from 'three/addons/utils/SkeletonUtils.js';
 
-const SCENES = [["cozy-farm", "farmer_woman"], ["cafe", "barista"], ["dungeon", "hero_knight"], ["cyberpunk", "hero_runner"], ["space", "astronaut"]];   // [example scene, the character you control]
-const GROUND = /^(tile|floor|road|plaza|slope|ground_(paving|grass|road|crossing|curb))|_tile_|^(base|int)_(floor|road)/;   // you walk on these: no collision, no shadow
+const SCENES = [["cozy-farm", "farmer_woman"], ["cafe", "barista"], ["dungeon", "hero_knight"], ["cyberpunk", "hero_runner"], ["space", "astronaut"], ["factory", "engineer"]];   // [example scene, the character you control]
+const PROPS = { Hoe: /^Work/, Crate: /^Carry/, Tray: /^Carry/, Cup: /^SitDrink/, Box: /^(Carry|Hold)Box/, Lance: /^Spray/, Sponge: /^Scrub/, Mop: /^Mop/, Vacuum: /^Vacuum/, Broom: /^Sweep/, Phone: /^Phone/, Wrench: /^Wrench/, Hammer: /^Hammer/, Clipboard: /^Inspect/, Pencil: /^Inspect/ };   // tool -> its clips
+const GROUND = /^(tile|hex|floor|road|plaza|slope|ground_(paving|grass|road|crossing|curb))|_tile_|^(base|int)_(floor|road)/;   // you walk on these: no collision, no shadow
 const text = document.getElementById('text'), menu = document.getElementById('scenes');
 menu.append(...SCENES.map(([s]) => new Option(s.replaceAll('_', ' '), s)));
 menu.value = new URLSearchParams(location.search).get('scene') ?? SCENES[0][0];
@@ -71,9 +72,10 @@ async function placeOne(row, info) {
       if (actor.action) { actor.action.fadeOut(fade); next.fadeIn(fade); }
       actor.action = next; actor.clip = clip;
       // tools, trays and cups are separate meshes: show them only with the clip they belong to
-      object.traverse(o => { const prop = o.name.match(/_Prop_(Hoe|Crate|Tray|Cup)$/)?.[1]; if (prop) o.visible = { Hoe: /^Work/, Crate: /^Carry/, Tray: /^Carry/, Cup: /^SitDrink/ }[prop].test(clip); });
+      object.traverse(o => { const during = PROPS[o.name.match(/_Prop_([A-Za-z]+)$/)?.[1]]; if (during) o.visible = during.test(clip); });
     } };
   if (info.rigged) actor.play(row.clip ?? 'Idle', 0);
+  else if (gltf.animations.some(c => c.name === 'Work')) { actor.play(row.clip ?? 'Work', 0); mixer.update(0); return actor; }   // machines: one clip at a time, all in step
   else for (const clip of gltf.animations) if (!/open|close|stab|destroy/i.test(clip.name)) mixer.clipAction(clip).play();   // flames, fans, wheels
   mixer.update(Math.random());
   return actor;
@@ -91,12 +93,54 @@ function pushOut(position, radius = 0.28) {
   }
 }
 
+// Goods ride on belts. The ports in catalog.json say where a belt piece takes things in and lets them out, so the lines link themselves
+const riders = [];
+function linkBelts(rows, info) {
+  const pieces = rows.flatMap(row => {
+    const ports = info.get(row.model).grid?.ports.filter(p => p.kind === 'item') ?? [], a = ports.find(p => p.flow === 'in'), b = ports.find(p => p.flow === 'out');
+    if (!row.model.startsWith('belt_') || !a || !b) return [];
+    const middle = a.dir[0] * b.dir[0] + a.dir[2] * b.dir[2] ? a.at.map((v, i) => (v + b.at[i]) / 2) : [0, a.at[1], 0];   // straight on, or round the corner
+    return [[a.at, middle, b.at].map(v => new THREE.Vector3(...v).applyMatrix4(matrixOf(row)))];
+  });
+  const lines = [];
+  while (pieces.length) {
+    const line = [pieces.pop()];
+    for (let i = 0; i < pieces.length; i++) {
+      const after = pieces[i][0].distanceTo(line.at(-1)[2]) < 0.05, before = pieces[i][2].distanceTo(line[0][0]) < 0.05;
+      if (after || before) { line[after ? 'push' : 'unshift'](pieces.splice(i, 1)[0]); i = -1; }
+    }
+    const path = new THREE.CurvePath();
+    for (const [a, m, b] of line) path.add(new THREE.QuadraticBezierCurve3(a, m, b));
+    path.arcLengthDivisions = line.length * 12;
+    lines.push({ path, length: path.getLength(), points: path.getSpacedPoints(line.length * 20) });
+  }
+  return lines;
+}
+async function placeGood(row, line, nearest) {
+  const object = (await load(row.model)).scene.clone(), at = nearest / (line.points.length - 1), ahead = line.path.getTangentAt(at);
+  matrixOf(row).decompose(object.position, object.quaternion, object.scale);
+  object.traverse(o => { o.castShadow = o.isMesh; });
+  scene.add(object);
+  riders.push({ object, line, at, turn: object.rotation.y - Math.atan2(ahead.x, ahead.z) });
+}
+function ride(dt) {
+  for (const r of riders) {
+    r.at = (r.at + dt / r.line.length) % 1;   // 1 metre per second, as fast as the slats
+    const ahead = r.line.path.getTangentAt(r.at);
+    r.line.path.getPointAt(r.at, r.object.position);
+    r.object.rotation.set(0, r.turn + Math.atan2(ahead.x, ahead.z), 0);
+  }
+}
+
 async function build() {
   const [catalog, example] = await Promise.all([json('catalog.json'), json(`examples/${sceneName}.json`)]);
   const info = new Map(catalog.models.map(m => [m.name, m])), still = new Map(), moving = [];
   files = example.files ?? files;
+  const lines = linkBelts(example.models, info), goods = [];
   for (const row of example.models) {
     const m = info.get(row.model);
+    const spot = new THREE.Vector3(...row.pos), line = m.grid ? null : lines.find(l => l.points.some(p => p.distanceTo(spot) < 0.06));
+    if (line) { goods.push(placeGood(row, line, line.points.reduce((best, p, i) => p.distanceTo(spot) < line.points[best].distanceTo(spot) ? i : best, 0))); continue; }
     if (m.animations) moving.push(row); else still.set(row.model, [...(still.get(row.model) ?? []), row]);
     if (!m.rigged && !GROUND.test(row.model)) for (const box of m.colliders ?? []) {
       const matrix = matrixOf(row).multiply(new THREE.Matrix4().compose(new THREE.Vector3(...box.center), new THREE.Quaternion(...(box.quaternion ?? [0, 0, 0, 1])), new THREE.Vector3(1, 1, 1)));
@@ -106,6 +150,7 @@ async function build() {
   const heroRow = moving.find(r => r.model === heroName) ?? moving.find(r => info.get(r.model).rigged);
   const actors = await Promise.all([...moving.map(r => placeOne(r, info.get(r.model))), ...[...still].map(([name, rows]) => placeMany(name, rows))]);
   const hero = heroRow && actors[moving.indexOf(heroRow)];
+  await Promise.all(goods);
 
   // ---- light: one sun with shadows, a hemisphere light so shaded sides don't go black, and the lamps of the scene
   const space = !hero && !example.ground, dark = !!example.lights?.length || space;
@@ -130,8 +175,12 @@ async function build() {
     camera.position.copy(ball.center).add(eye.set(0.5, 0.45, 1).setLength(ball.radius * 2));
   }
   if (example.ground) {
-    const ground = new THREE.Mesh(new THREE.PlaneGeometry(300, 300), new THREE.MeshStandardMaterial({ color: example.ground.color, roughness: 1 }));
-    ground.rotation.x = -Math.PI / 2; ground.position.y = example.ground.y; ground.receiveShadow = true; scene.add(ground);
+    // one big plane, or several rectangles [x0, x1, z0, z1] that leave a road or a pond free
+    const material = new THREE.MeshStandardMaterial({ color: example.ground.color, roughness: 1 });
+    for (const [x0, x1, z0, z1] of example.ground.rects ?? [[-150, 150, -150, 150]]) {
+      const ground = new THREE.Mesh(new THREE.PlaneGeometry(x1 - x0, z1 - z0), material);
+      ground.rotation.x = -Math.PI / 2; ground.position.set((x0 + x1) / 2, example.ground.y, (z0 + z1) / 2); ground.receiveShadow = true; scene.add(ground);
+    }
   }
   addEventListener('keydown', e => { if (e.target !== menu) keys.add(e.code); });
   addEventListener('keyup', e => keys.delete(e.code));
@@ -158,6 +207,7 @@ async function build() {
     }
     sun.target.position.copy(controls.target); sun.position.copy(controls.target).add(new THREE.Vector3(9, 18, 11));
     mixers.forEach(m => m.update(dt));
+    ride(dt);
     controls.update();
     renderer.render(scene, camera);
     window.kit = { hero, drawCalls: renderer.info.render.calls, triangles: renderer.info.render.triangles, models: example.models.length };

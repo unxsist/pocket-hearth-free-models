@@ -1,4 +1,4 @@
-# 98 free 3D game models (GLB, CC0)
+# 118 free 3D game models (GLB, CC0)
 
 ![Five example scenes made with the free models](cover.jpg)
 
@@ -7,10 +7,10 @@ and a desert planet: every world comes with matching pieces, characters and an e
 
 - **CC0:** use them for anything, also commercially. No credit, no account, no API key.
 - **One GLB per model** with its textures inside, most of them under 200 kB.
-- **13 rigged characters and creatures** with named animations, plus doors, lids and wheels that move.
+- **15 rigged characters and creatures** with named animations, plus doors, lids and wheels that move.
 - **One scale:** 1 unit = 1 metre, Y up, fronts face +Z, origin on the ground.
 - **Look first:** turn every model around in 3D and play its animations on [pockethearth.dev](https://pockethearth.dev/free-3d-models/).
-- **Made for AI coding agents too:** [`AGENTS.md`](AGENTS.md) explains the rules, [`catalog.json`](catalog.json) has the size, animations, collision boxes and direct link of every model.
+- **Made for AI coding agents too:** [`AGENTS.md`](AGENTS.md) explains the rules, [`catalog.json`](catalog.json) has the size and direct link of every model, plus its animations and collision boxes where it has them.
 
 ## Use one right now
 ```
@@ -164,6 +164,32 @@ Example scene: [`examples/space.json`](examples/space.json). The full pack is th
 | <img src="previews/creature_hopper.png" width="72" alt="creature hopper"> | [`creature_hopper`](models/space/creature_hopper.glb) | 1.56 × 2.06 × 1.38 | 2,552 | Idle, Walk, Attack, Death |
 | <img src="previews/mech_scout.png" width="72" alt="mech scout"> | [`mech_scout`](models/space/mech_scout.glb) | 3.25 × 7.50 × 4.12 | 2,504 | Idle, Walk, Fire, Destroyed |
 
+### Factory and automation (20 models, low-poly storybook)
+Example scene: [`examples/factory.json`](examples/factory.json). The full pack is the [Cogberry: Cozy Factory Automation Kit](https://pocket-heart.itch.io/cogberry): 490 models.
+
+| | Model | Size (m) | Triangles | Animations |
+|---|---|---|---|---|
+| <img src="previews/belt_brass_straight.png" width="72" alt="belt brass straight"> | [`belt_brass_straight`](models/factory/belt_brass_straight.glb) | 1.00 × 0.59 × 0.94 | 848 | Work |
+| <img src="previews/belt_brass_curve_left.png" width="72" alt="belt brass curve left"> | [`belt_brass_curve_left`](models/factory/belt_brass_curve_left.glb) | 0.96 × 0.59 × 0.97 | 1,962 | Work |
+| <img src="previews/belt_brass_curve_right.png" width="72" alt="belt brass curve right"> | [`belt_brass_curve_right`](models/factory/belt_brass_curve_right.glb) | 0.96 × 0.59 × 0.97 | 1,962 | Work |
+| <img src="previews/wall_brick.png" width="72" alt="wall brick"> | [`wall_brick`](models/factory/wall_brick.glb) | 2.00 × 3.00 × 0.29 | 576 | - |
+| <img src="previews/wall_brick_window.png" width="72" alt="wall brick window"> | [`wall_brick_window`](models/factory/wall_brick_window.glb) | 2.00 × 3.00 × 0.40 | 1,272 | - |
+| <img src="previews/wall_brick_corner.png" width="72" alt="wall brick corner"> | [`wall_brick_corner`](models/factory/wall_brick_corner.glb) | 0.40 × 3.00 × 0.40 | 228 | - |
+| <img src="previews/floor_checker.png" width="72" alt="floor checker"> | [`floor_checker`](models/factory/floor_checker.glb) | 2.00 × 0.25 × 2.00 | 12 | - |
+| <img src="previews/sign_berry.png" width="72" alt="sign berry"> | [`sign_berry`](models/factory/sign_berry.glb) | 0.12 × 0.82 × 0.88 | 1,102 | Swing |
+| <img src="previews/clock_wall.png" width="72" alt="clock wall"> | [`clock_wall`](models/factory/clock_wall.glb) | 0.76 × 0.76 × 0.11 | 798 | Work |
+| <img src="previews/tree_round.png" width="72" alt="tree round"> | [`tree_round`](models/factory/tree_round.glb) | 2.07 × 3.10 × 1.82 | 632 | - |
+| <img src="previews/plant_pot.png" width="72" alt="plant pot"> | [`plant_pot`](models/factory/plant_pot.glb) | 0.77 × 1.22 × 0.74 | 978 | - |
+| <img src="previews/jam_berry.png" width="72" alt="jam berry"> | [`jam_berry`](models/factory/jam_berry.glb) | 0.31 × 0.30 × 0.31 | 1,450 | - |
+| <img src="previews/berries_strawberry.png" width="72" alt="berries strawberry"> | [`berries_strawberry`](models/factory/berries_strawberry.glb) | 0.44 × 0.39 × 0.39 | 1,720 | - |
+| <img src="previews/crate_jam.png" width="72" alt="crate jam"> | [`crate_jam`](models/factory/crate_jam.glb) | 0.38 × 0.22 × 0.32 | 1,660 | - |
+| <img src="previews/jam_cooker.png" width="72" alt="jam cooker"> | [`jam_cooker`](models/factory/jam_cooker.glb) | 2.00 × 1.79 × 1.02 | 8,996 | Work, Idle, Jam |
+| <img src="previews/supply_box.png" width="72" alt="supply box"> | [`supply_box`](models/factory/supply_box.glb) | 1.00 × 1.43 × 1.00 | 4,048 | Work, Idle, Jam |
+| <img src="previews/delivery_hatch.png" width="72" alt="delivery hatch"> | [`delivery_hatch`](models/factory/delivery_hatch.glb) | 1.00 × 1.62 × 1.16 | 3,440 | Work, Idle, Jam |
+| <img src="previews/gear_large.png" width="72" alt="gear large"> | [`gear_large`](models/factory/gear_large.glb) | 1.58 × 0.46 × 1.58 | 1,710 | Work, Back |
+| <img src="previews/engineer.png" width="72" alt="engineer"> | [`engineer`](models/factory/engineer.glb) | 1.26 × 1.68 × 0.44 | 5,438 | Idle, Walk, Run, Carry, CarryIdle, PushButton, Wrench, Hammer, Inspect, Cheer, Tired, Sit, Wave |
+| <img src="previews/robot_picker.png" width="72" alt="robot picker"> | [`robot_picker`](models/factory/robot_picker.glb) | 0.67 × 0.93 × 0.51 | 8,334 | Idle, Move, Carry, PickUp, PutDown, Broken, Happy, Charge |
+
 ## Need more of the same style?
 These models are a selection from five complete packs by Pocket Hearth. One price per pack, no tiers: all models as GLB, glTF, FBX and OBJ, the same models as 2D isometric
 sprites, a Blender asset library, icons, sounds and a playable Godot 4 game with its source.
@@ -175,6 +201,7 @@ sprites, a Blender asset library, icons, sounds and a playable Godot 4 game with
 | Fantasy dungeon | 20 | [Gloomhollow: Storybook Dungeon Kit](https://pocket-heart.itch.io/gloomhollow) | 309 | a modular storybook dungeon with heroes, monsters, traps, loot and a playable dungeon crawler |
 | Cyberpunk city | 20 | [Nightwire: Voxel Cyberpunk City](https://pocket-heart.itch.io/nightwire) | 377 | a neon voxel city with buildings, vehicles, characters and a playable arcade game |
 | Space and sci-fi | 21 | [Voxel Space Armada](https://pocket-heart.itch.io/voxel-space-armada) | 371 | voxel spaceships, aliens, stations, planets and mechs, with a playable arcade shooter |
+| Factory and automation | 20 | [Cogberry: Cozy Factory Automation Kit](https://pocket-heart.itch.io/cogberry) | 490 | a cozy factory with belts, pipes, machines, trains, workers and a playable automation game |
 
 ## How they were made
 These models were created procedurally in Blender by Python scripts written with the help of an AI assistant (Claude). No AI image or 3D-model generators were used, and no
