@@ -13,7 +13,7 @@ import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { clone } from 'three/addons/utils/SkeletonUtils.js';
 
-const SCENES = [["cozy-farm", "farmer_woman"], ["cafe", "barista"], ["dungeon", "hero_knight"], ["cyberpunk", "hero_runner"], ["space", "astronaut"], ["factory", "engineer"]];   // [example scene, the character you control]
+const SCENES = [["cozy-farm", "farmer_woman"], ["cafe", "barista"], ["dungeon", "hero_knight"], ["cyberpunk", "hero_runner"], ["space", "astronaut"], ["factory", "engineer"], ["kingdom", "worker"]];   // [example scene, the character you control]
 const PROPS = { Hoe: /^Work/, Crate: /^Carry/, Tray: /^Carry/, Cup: /^SitDrink/, Box: /^(Carry|Hold)Box/, Lance: /^Spray/, Sponge: /^Scrub/, Mop: /^Mop/, Vacuum: /^Vacuum/, Broom: /^Sweep/, Phone: /^Phone/, Wrench: /^Wrench/, Hammer: /^Hammer/, Clipboard: /^Inspect/, Pencil: /^Inspect/ };   // tool -> its clips
 const GROUND = /^(tile|hex|floor|road|plaza|slope|ground_(paving|grass|road|crossing|curb))|_tile_|^(base|int)_(floor|road)/;   // you walk on these: no collision, no shadow
 const text = document.getElementById('text'), menu = document.getElementById('scenes');

@@ -1,6 +1,6 @@
 # Pocket Hearth free models: guide for AI coding agents
 
-118 CC0 models as GLB, textures inside. No key, no login. Free for any use, also in public repositories.
+138 CC0 models as GLB, textures inside. No key, no login. Free for any use, also in public repositories.
 
 ## Get a model
 - Direct link: `https://raw.githubusercontent.com/unxsist/pocket-hearth-free-models/main/models/<world>/<name>.glb`
@@ -25,6 +25,7 @@ All names, per world:
 - **cyberpunk** (voxel, 20): road_straight, side_kerb, wall_brick_window, wall_brick_balcony, ground_shop, ground_shutter, neon_cat, blade_ramen, vending_zipzap, street_lamp, lantern_post, crate_stack, barrel_toxic, car_taxi, hoverbike, drone_camera, bld_noodle_stall, hero_runner, civ_punk, jackal_slasher
 - **space** (voxel, 21): base_airlock, base_dome, base_landing_pad, base_turret_gun, base_light, cargo_crate, ally_interceptor, desert_tile_a, desert_tile_b, desert_crater, desert_rock_medium, desert_mesa, crystal_blue_large, cactus_tall, rover_explorer, hover_bike, marine, astronaut, repair_bot, creature_hopper, mech_scout
 - **factory** (low-poly storybook, 20): belt_brass_straight, belt_brass_curve_left, belt_brass_curve_right, wall_brick, wall_brick_window, wall_brick_corner, floor_checker, sign_berry, clock_wall, tree_round, plant_pot, jam_berry, berries_strawberry, crate_jam, jam_cooker, supply_box, delivery_hatch, gear_large, engineer, robot_picker
+- **kingdom** (low-poly storybook, 20): house_1, house_2, windmill_2, watchtower_1, td_archer_1, tree_round, tree_pine, wood_big, hex_grass, hex_meadow, hex_coast_side, hex_road_end, hex_road_straight, hex_road_curve, hex_mountain, hex_forest, hex_field_ripe, worker, swordsman, sheep
 
 Don't mix the low-poly and the voxel worlds in one scene: they are two different styles. Farm, café and dungeon match each other. Never invent a file name.
 
@@ -65,3 +66,4 @@ Each world is a selection from a larger pack in the same style, with the same na
 | Cyberpunk city | 20 | [Nightwire: Voxel Cyberpunk City](https://pocket-heart.itch.io/nightwire) | 377 | a neon voxel city with buildings, vehicles, characters and a playable arcade game |
 | Space and sci-fi | 21 | [Voxel Space Armada](https://pocket-heart.itch.io/voxel-space-armada) | 371 | voxel spaceships, aliens, stations, planets and mechs, with a playable arcade shooter |
 | Factory and automation | 20 | [Cogberry: Cozy Factory Automation Kit](https://pocket-heart.itch.io/cogberry) | 490 | a cozy factory with belts, pipes, machines, trains, workers and a playable automation game |
+| Hexagon kingdom | 20 | [Crownacre: Kingdom Builder Kit](https://pocket-heart.itch.io/crownacre) | 460 | a tiny hexagon kingdom with buildings that grow, armies, towers, dragons and a playable strategy game |

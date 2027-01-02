@@ -1,4 +1,4 @@
-# 118 free 3D game models (GLB, CC0)
+# 138 free 3D game models (GLB, CC0)
 
 ![Five example scenes made with the free models](cover.jpg)
 
@@ -7,7 +7,7 @@ and a desert planet: every world comes with matching pieces, characters and an e
 
 - **CC0:** use them for anything, also commercially. No credit, no account, no API key.
 - **One GLB per model** with its textures inside, most of them under 200 kB.
-- **15 rigged characters and creatures** with named animations, plus doors, lids and wheels that move.
+- **18 rigged characters and creatures** with named animations, plus doors, lids and wheels that move.
 - **One scale:** 1 unit = 1 metre, Y up, fronts face +Z, origin on the ground.
 - **Look first:** turn every model around in 3D and play its animations on [pockethearth.dev](https://pockethearth.dev/free-3d-models/).
 - **Made for AI coding agents too:** [`AGENTS.md`](AGENTS.md) explains the rules, [`catalog.json`](catalog.json) has the size and direct link of every model, plus its animations and collision boxes where it has them.
@@ -190,6 +190,32 @@ Example scene: [`examples/factory.json`](examples/factory.json). The full pack i
 | <img src="previews/engineer.png" width="72" alt="engineer"> | [`engineer`](models/factory/engineer.glb) | 1.26 × 1.68 × 0.44 | 5,438 | Idle, Walk, Run, Carry, CarryIdle, PushButton, Wrench, Hammer, Inspect, Cheer, Tired, Sit, Wave |
 | <img src="previews/robot_picker.png" width="72" alt="robot picker"> | [`robot_picker`](models/factory/robot_picker.glb) | 0.67 × 0.93 × 0.51 | 8,334 | Idle, Move, Carry, PickUp, PutDown, Broken, Happy, Charge |
 
+### Hexagon kingdom (20 models, low-poly storybook)
+Example scene: [`examples/kingdom.json`](examples/kingdom.json). The full pack is the [Crownacre: Kingdom Builder Kit](https://pocket-heart.itch.io/crownacre): 460 models.
+
+| | Model | Size (m) | Triangles | Animations |
+|---|---|---|---|---|
+| <img src="previews/house_1.png" width="72" alt="house 1"> | [`house_1`](models/kingdom/house_1.glb) | 1.62 × 0.77 × 1.60 | 3,222 | Open |
+| <img src="previews/house_2.png" width="72" alt="house 2"> | [`house_2`](models/kingdom/house_2.glb) | 1.62 × 1.19 × 1.64 | 4,068 | Open |
+| <img src="previews/windmill_2.png" width="72" alt="windmill 2"> | [`windmill_2`](models/kingdom/windmill_2.glb) | 1.57 × 1.31 × 1.52 | 2,090 | Ambient |
+| <img src="previews/watchtower_1.png" width="72" alt="watchtower 1"> | [`watchtower_1`](models/kingdom/watchtower_1.glb) | 1.12 × 1.59 × 1.22 | 1,280 | Ambient |
+| <img src="previews/td_archer_1.png" width="72" alt="td archer 1"> | [`td_archer_1`](models/kingdom/td_archer_1.glb) | 1.05 × 0.61 × 1.10 | 874 | Shoot |
+| <img src="previews/tree_round.png" width="72" alt="tree round"> | [`tree_round`](models/kingdom/tree_round.glb) | 0.45 × 0.63 × 0.39 | 364 | - |
+| <img src="previews/tree_pine.png" width="72" alt="tree pine"> | [`tree_pine`](models/kingdom/tree_pine.glb) | 0.37 × 0.60 × 0.37 | 372 | - |
+| <img src="previews/wood_big.png" width="72" alt="wood big"> | [`wood_big`](models/kingdom/wood_big.glb) | 0.35 × 0.30 × 0.34 | 952 | - |
+| <img src="previews/hex_grass.png" width="72" alt="hex grass"> | [`hex_grass`](models/kingdom/hex_grass.glb) | 2.31 × 0.57 × 2.00 | 444 | - |
+| <img src="previews/hex_meadow.png" width="72" alt="hex meadow"> | [`hex_meadow`](models/kingdom/hex_meadow.glb) | 2.31 × 0.59 × 2.00 | 1,764 | - |
+| <img src="previews/hex_coast_side.png" width="72" alt="hex coast side"> | [`hex_coast_side`](models/kingdom/hex_coast_side.glb) | 2.31 × 0.57 × 2.00 | 778 | - |
+| <img src="previews/hex_road_end.png" width="72" alt="hex road end"> | [`hex_road_end`](models/kingdom/hex_road_end.glb) | 2.31 × 0.57 × 2.00 | 738 | - |
+| <img src="previews/hex_road_straight.png" width="72" alt="hex road straight"> | [`hex_road_straight`](models/kingdom/hex_road_straight.glb) | 2.31 × 0.57 × 2.00 | 904 | - |
+| <img src="previews/hex_road_curve.png" width="72" alt="hex road curve"> | [`hex_road_curve`](models/kingdom/hex_road_curve.glb) | 2.31 × 0.57 × 2.00 | 838 | - |
+| <img src="previews/hex_mountain.png" width="72" alt="hex mountain"> | [`hex_mountain`](models/kingdom/hex_mountain.glb) | 2.31 × 1.60 × 2.00 | 1,392 | - |
+| <img src="previews/hex_forest.png" width="72" alt="hex forest"> | [`hex_forest`](models/kingdom/hex_forest.glb) | 2.46 × 1.34 × 2.00 | 5,694 | - |
+| <img src="previews/hex_field_ripe.png" width="72" alt="hex field ripe"> | [`hex_field_ripe`](models/kingdom/hex_field_ripe.glb) | 2.31 × 0.94 × 2.00 | 4,888 | - |
+| <img src="previews/worker.png" width="72" alt="worker"> | [`worker`](models/kingdom/worker.glb) | 0.30 × 0.46 × 0.19 | 2,578 | Idle, Walk, Run, Work, Mine, Build, Farm, Carry, Attack, Hit, Death, Cheer |
+| <img src="previews/swordsman.png" width="72" alt="swordsman"> | [`swordsman`](models/kingdom/swordsman.glb) | 0.34 × 0.49 × 0.23 | 3,692 | Idle, Walk, Run, Attack, Hit, Death, Cheer |
+| <img src="previews/sheep.png" width="72" alt="sheep"> | [`sheep`](models/kingdom/sheep.glb) | 0.14 × 0.19 × 0.25 | 3,304 | Idle, Walk, Run, Eat, Hit, Death |
+
 ## Need more of the same style?
 These models are a selection from five complete packs by Pocket Hearth. One price per pack, no tiers: all models as GLB, glTF, FBX and OBJ, the same models as 2D isometric
 sprites, a Blender asset library, icons, sounds and a playable Godot 4 game with its source.
@@ -202,6 +228,7 @@ sprites, a Blender asset library, icons, sounds and a playable Godot 4 game with
 | Cyberpunk city | 20 | [Nightwire: Voxel Cyberpunk City](https://pocket-heart.itch.io/nightwire) | 377 | a neon voxel city with buildings, vehicles, characters and a playable arcade game |
 | Space and sci-fi | 21 | [Voxel Space Armada](https://pocket-heart.itch.io/voxel-space-armada) | 371 | voxel spaceships, aliens, stations, planets and mechs, with a playable arcade shooter |
 | Factory and automation | 20 | [Cogberry: Cozy Factory Automation Kit](https://pocket-heart.itch.io/cogberry) | 490 | a cozy factory with belts, pipes, machines, trains, workers and a playable automation game |
+| Hexagon kingdom | 20 | [Crownacre: Kingdom Builder Kit](https://pocket-heart.itch.io/crownacre) | 460 | a tiny hexagon kingdom with buildings that grow, armies, towers, dragons and a playable strategy game |
 
 ## How they were made
 These models were created procedurally in Blender by Python scripts written with the help of an AI assistant (Claude). No AI image or 3D-model generators were used, and no
